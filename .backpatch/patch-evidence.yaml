@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.5.20.1-backpatch-00004
+release: 5.5.20.1-backpatch-00005
 baseline: v5.5.20+backpatch.baseline
 fixes:
   - cve: CVE-2026-40987
@@ -27,10 +27,19 @@ fixes:
     artifacts:
       - org.springframework.integration:spring-integration-core
     note: Carried from 5.5.20.1-backpatch-00003; ported onto 5.5.20; fixed at 5.5.20.1-backpatch-00003 (backpatch-spring-integration@e474151).
+  - cve: CVE-2026-59307
+    upstream_fix_url: https://github.com/spring-projects/spring-integration/commit/b856094e796b5cf90221b450298ac09bcde3cf5f
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59307
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-integration/compare/a5a9ada~1...32a23f0
+    basis: adapted
+    artifacts:
+      - org.springframework.integration:spring-integration-jdbc
+    note: New in this release; ported onto 5.5.20; fixed at 5.5.20.1-backpatch-00005 (backpatch-spring-integration@a5a9ada..32a23f0).
 tests:
-  commit: 0b1f9a62ce44ac21c7d9028833746c70bc240710
-  command: none in this repository
-  runtime: none, no build or test ran for this release
-  report: carried, see the evidence of the release named in the note
+  commit: 32a23f0c854edad563b7a7eae563602b9ed5ea69
+  command: ./gradlew --no-daemon -I spring-integration-5.5-init.gradle :spring-integration-jdbc:test (ignoreFailures; the report decides)
+  runtime: OpenJDK 14.0.2 (Zulu, x64 under Rosetta 2), Gradle 7.4.2 wrapper of the repository
+  report: spring-integration-jdbc-5.5.20.1-backpatch-00005-tests.zip
+  report_sha256: 7283ae0c8ccd017085a7444023b73b8a2d0de369ae302ac56ff871efe64c8028
   result: pass
-  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-11-03-spring-integration-5.5: a tooling update of moderne-backpatch-alliance/backpatch-spring-integration at v5.5.20.1-backpatch-00003, whose .backpatch/patch-evidence.yaml says what ran"
+  note: 302 tests at the patch commit, 71 of them skipped by the suite, 0 failed, 0 errors.
