@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 6.5.10.1-backpatch-00001
+release: 6.5.10.1-backpatch-00002
 baseline: v6.5.10+backpatch.baseline
 fixes:
   - cve: CVE-2026-47864
@@ -10,12 +10,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.integration:spring-integration-http
-    note: New in this release; ported onto 6.5.10; fixed at 6.5.10.1-backpatch-00001 (backpatch-spring-integration@5d53c35).
+    note: Carried from 6.5.10.1-backpatch-00001; ported onto 6.5.10; fixed at 6.5.10.1-backpatch-00001 (backpatch-spring-integration@5d53c35).
+  - cve: CVE-2026-59324
+    upstream_fix_url: https://github.com/spring-projects/spring-integration/commit/67e8f53f7ddaa29302089c002a869d18e326029d
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59324
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-integration/commit/b8b2a07
+    basis: adapted
+    artifacts:
+      - org.springframework.integration:spring-integration-core
+    note: New in this release; ported onto 6.5.10; fixed at 6.5.10.1-backpatch-00002 (backpatch-spring-integration@b8b2a07).
 tests:
-  commit: 5d53c35ae4b65170cf789b587628c1c1d32a8d2a
+  commit: b8b2a0767c4bba2acdd20d517734d6e7e6919b89
   command: ./gradlew --no-daemon :spring-integration-http:test :spring-integration-core:test --continue (the tag's Gradle wrapper, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
-  report: spring-integration-http-6.5.10.1-backpatch-00001-tests.zip
-  report_sha256: 8fab38fc237ddb450ddf945e2294af465f4f30b627898719dab44c0dd820d240
+  report: spring-integration-core-6.5.10.1-backpatch-00002-tests.zip
+  report_sha256: 474fc6ca83240690e469daf8e22df9f9512b352d18589143e27e93f3ac3c79e4
   result: pass
-  note: 2568 tests at the patch commit, 37 of them skipped by the suite, 0 failed, 0 errors.
+  note: 2569 tests at the patch commit, 37 of them skipped by the suite, 0 failed, 0 errors.
