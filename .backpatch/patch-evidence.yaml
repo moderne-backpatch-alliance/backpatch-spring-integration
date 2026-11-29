@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 6.5.10.1-backpatch-00001
+baseline: v6.5.10+backpatch.baseline
+fixes:
+  - cve: CVE-2026-47864
+    upstream_fix_url: https://github.com/spring-projects/spring-integration/commit/0b9994bb8c674dbf714087dae9c216602d0b8ade
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-47864
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-integration/commit/5d53c35
+    basis: adapted
+    artifacts:
+      - org.springframework.integration:spring-integration-http
+    note: New in this release; ported onto 6.5.10; fixed at 6.5.10.1-backpatch-00001 (backpatch-spring-integration@5d53c35).
+tests:
+  commit: 5d53c35ae4b65170cf789b587628c1c1d32a8d2a
+  command: ./gradlew --no-daemon :spring-integration-http:test :spring-integration-core:test --continue (the tag's Gradle wrapper, Central through Moderne's cache; the report decides)
+  runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
+  report: spring-integration-http-6.5.10.1-backpatch-00001-tests.zip
+  report_sha256: 8fab38fc237ddb450ddf945e2294af465f4f30b627898719dab44c0dd820d240
+  result: pass
+  note: 2568 tests at the patch commit, 37 of them skipped by the suite, 0 failed, 0 errors.
